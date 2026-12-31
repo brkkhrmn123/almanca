@@ -1,0 +1,9 @@
+[
+{"id": "ulasim", "ad": "Ulaşım ve yol", "sorgular": ["S-Bahn U-Bahn Berlin unterwegs", "nach dem Weg fragen", "Deutsche Bahn Verspätung", "Fahrrad fahren in der Stadt"]},
+{"id": "ev", "ad": "Ev ve komşular", "sorgular": ["Wohnungssuche Berlin", "WG Leben Mitbewohner", "Haushalt putzen Alltag", "Nachbarn im Haus"]},
+{"id": "resmi", "ad": "İş ve resmî işler", "sorgular": ["Bürgeramt Termin", "Vorstellungsgespräch", "Arbeit Büro Alltag", "Bewerbung schreiben Tipps"]},
+{"id": "gunluk", "ad": "Günlük konuşma ve sokak dili", "sorgular": ["Umgangssprache Alltag", "Berliner Dialekt", "Straßeninterview Berlin", "Jugendsprache erklärt", "Dialog Freunde treffen"]},
+{"id": "yemek", "ad": "Yemek ve alışveriş", "sorgular": ["einkaufen im Supermarkt", "im Restaurant bestellen", "Rezept einfach kochen", "Döner Berlin"]},
+{"id": "duygu", "ad": "Duygular ve ilişkiler", "sorgular": ["Gefühle ausdrücken", "Freundschaft und Liebe", "lustige Geschichte Alltag", "Streit und Versöhnung"]},
+{"id": "saglik", "ad": "Sağlık", "sorgular": ["beim Arzt Gespräch", "gesund leben Tipps", "Schlaf und Stress", "in der Apotheke"]}
+]
