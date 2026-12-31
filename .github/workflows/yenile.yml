@@ -1,0 +1,39 @@
+name: Her gün yenile ve yayınla
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: yayin
+jobs:
+  yayinla:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.yayin.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m unittest discover testler
+      # Dosya yüklenince hemen yayınlar; yeni bölümleri sabahki ya da elle başlatılan çalışma arar.
+      - run: python site_kur.py ${{ github.event_name != 'push' && '--yenile' || '' }}
+      - name: Yeni bölümleri sakla
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add icerik/meclis.json
+          git diff --cached --quiet || git commit -m "Bundestag bölümleri yenilendi"
+          git push || echo "Saklanamadı, yayın yine de sürüyor"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: yayin
+        uses: actions/deploy-pages@v4
