@@ -1,0 +1,7 @@
+.env
+.env.*
+!.env.example
+yerel/
+__pycache__/
+site/
+.claude/
